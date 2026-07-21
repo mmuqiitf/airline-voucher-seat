@@ -67,9 +67,13 @@ project/
 
 6. Start the Backend API Server:
    ```bash
-   php artisan serve --port=8000
+   composer dev
    ```
-   The backend REST API will be available at `http://localhost:8000/api`.
+   or
+   ```bash
+   php artisan serve --port=8080
+   ```
+   The backend REST API will be available at `http://localhost:8080/api`.
 
 ---
 
