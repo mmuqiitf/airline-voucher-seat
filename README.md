@@ -1,58 +1,167 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Airline Voucher Seat Assignment Application
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A web application built for an airline promotional campaign to assign **3 unique seat numbers** to voucher winners per flight.
 
-## About Laravel
+- **Backend:** PHP Laravel 13, SQLite, Eloquent ORM, Service Classes, Form Requests, API Resources.
+- **Frontend:** React 19, Vite, Tailwind CSS, Shadcn UI styling, Axios, TanStack React Query (`@tanstack/react-query`), Lucide Icons.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Deliverables Structure
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
-
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+```
+project/
+├── frontend/             # React 19 application (Vite)
+├── backend/              # Laravel application
+├── README.md             # Instructions to build and run
+└── docker-compose.yml    # Docker setup (Laravel Sail)
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+---
 
-## Contributing
+## 1. Prerequisites
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+- **PHP:** 8.3+ or 8.4+
+- **Composer:** 2.x+
+- **Node.js:** 18.x+ or 20.x+
+- **npm:** 9.x+
+- **Docker & Docker Compose** (Optional, for running with Laravel Sail)
 
-## Code of Conduct
+---
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## 2. Step-by-Step Installation
 
-## Security Vulnerabilities
+### Backend Setup
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+1. Navigate to the `backend/` directory:
+   ```bash
+   cd backend
+   ```
 
-## License
+2. Install PHP dependencies:
+   ```bash
+   composer install
+   ```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+3. Configure Environment Variables:
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+
+4. Configure Database (SQLite):
+   In `backend/.env`, ensure SQLite is configured:
+   ```env
+   DB_CONNECTION=sqlite
+   DB_DATABASE=/absolute/path/to/backend/database/vouchers.db
+   ```
+   *Note: Create the database file if it does not exist:*
+   ```bash
+   touch database/vouchers.db
+   ```
+
+5. Run Migrations:
+   ```bash
+   php artisan migrate
+   ```
+
+6. Start the Backend API Server:
+   ```bash
+   php artisan serve --port=8000
+   ```
+   The backend REST API will be available at `http://localhost:8000/api`.
+
+---
+
+### Frontend Setup
+
+1. Open a new terminal and navigate to `frontend/`:
+   ```bash
+   cd frontend
+   ```
+
+2. Install Node.js dependencies:
+   ```bash
+   npm install
+   ```
+
+3. Start the Frontend Development Server:
+   ```bash
+   npm run dev
+   ```
+   The React UI will be accessible at `http://localhost:5173`.
+
+---
+
+## 3. Running via Docker / Laravel Sail (Optional)
+
+1. From the project root or `backend/` directory:
+   ```bash
+   cd backend
+   ./vendor/bin/sail up -d
+   ```
+
+2. Run migrations inside the container:
+   ```bash
+   ./vendor/bin/sail artisan migrate
+   ```
+
+3. Run PHPUnit tests inside the container:
+   ```bash
+   ./vendor/bin/sail test
+   ```
+
+---
+
+## 4. Running Backend Tests
+
+Backend tests cover the check endpoint, seat generation logic, composite duplicate constraints, and aircraft seat layout rules:
+
+```bash
+cd backend
+vendor/bin/phpunit
+```
+
+---
+
+## 5. API Endpoints
+
+### 1. `POST /api/check`
+Checks if voucher assignments already exist for a given flight and date.
+
+**Request Body:**
+```json
+{
+  "flightNumber": "GA102",
+  "date": "2025-07-12"
+}
+```
+
+**Response Body:**
+```json
+{
+  "exists": false
+}
+```
+
+### 2. `POST /api/generate`
+Generates 3 random unique seats based on aircraft layout, saves the record, and returns the result.
+
+**Request Body:**
+```json
+{
+  "name": "Sarah",
+  "id": "98123",
+  "flightNumber": "ID102",
+  "date": "2025-07-12",
+  "aircraft": "Airbus 320"
+}
+```
+
+**Response Body:**
+```json
+{
+  "success": true,
+  "seats": ["3B", "7C", "14D"]
+}
+```
