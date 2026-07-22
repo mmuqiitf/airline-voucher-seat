@@ -1,16 +1,34 @@
-# React + Vite
+# Frontend — Airline Voucher Seat Assignment Application
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+The frontend user interface built with **React 19**, **Vite**, **Tailwind CSS v4**, **Axios**, and **TanStack React Query**.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Flight & Crew Entry Form**: Crew Name, Crew ID, Flight Number, Flight Date, and Aircraft Type selector.
+- **Two-step Generation Flow**: Performs `POST /api/check` validation before attempting `POST /api/generate`.
+- **Interactive Visual Cabin Map**: Renders an aircraft layout highlighting assigned seats and aisle spacing.
+- **Responsive & Accessible Design**: Built with Tailwind CSS v4 styling, aria labels, and alert states.
 
-## React Compiler
+## Setup & Running
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+1. **Install Dependencies:**
+   ```bash
+   npm install
+   ```
 
-## Expanding the Oxlint configuration
+2. **Configure Environment File:**
+   ```bash
+   cp .env.example .env
+   ```
+   Ensure `VITE_API_BASE_URL` points to the Laravel API server (default: `http://localhost:8080/api`).
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+3. **Start Development Server:**
+   ```bash
+   npm run dev
+   ```
+   App will open at `http://localhost:5173`.
+
+4. **Build for Production:**
+   ```bash
+   npm run build
+   ```

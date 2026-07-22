@@ -27,7 +27,7 @@ class GenerateVoucherRequest extends FormRequest
             'name' => ['required', 'string', 'max:255'],
             'id' => ['required', 'string', 'max:255'],
             'flightNumber' => ['required', 'string', 'max:255'],
-            'date' => ['required', 'string', 'max:255'],
+            'date' => ['required', 'string', 'date_format:Y-m-d'],
             'aircraft' => ['required', 'string', Rule::in(['ATR', 'Airbus 320', 'Boeing 737 Max'])],
         ];
     }

@@ -23,8 +23,8 @@ class CheckVoucherRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'flightNumber' => ['required', 'string'],
-            'date' => ['required', 'string'],
+            'flightNumber' => ['required', 'string', 'max:255'],
+            'date' => ['required', 'string', 'date_format:Y-m-d'],
         ];
     }
 
